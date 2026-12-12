@@ -248,10 +248,6 @@ const Index = () => {
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">ODELL</h1>
             <div className="max-w-2xl space-y-3 text-lg leading-relaxed text-muted-foreground">
               <p>
-                <span className="text-foreground">Managing Partner</span> at{' '}
-                <SmartLink href="https://ten31.xyz/home" className="text-amber-400 decoration-amber-400/30 hover:decoration-amber-400/60">Ten31</SmartLink>.
-              </p>
-              <p>
                 <span className="text-foreground">CoFounder</span>:{' '}
                 <SmartLink href="https://opensats.org/" className="text-amber-400 decoration-amber-400/30 hover:decoration-amber-400/60">OpenSats</SmartLink>,{' '}
                 <SmartLink href="https://bitcoinpark.com/">Bitcoin Park</SmartLink>.
@@ -400,27 +396,11 @@ const Index = () => {
 
           <Divider />
 
-          {/* Sponsor Disclosure */}
-          <section className="space-y-4">
-            <SectionHeading id="sponsors" title="Sponsor Disclosure" />
-            <p className="text-sm font-bold leading-relaxed text-foreground">
-              Both of my podcasts are paused indefinitely as of Aug 3 2026.
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Rabbit Hole Recap was sponsored by Strike, Coinkite, Stakwork, and Salt of the Earth.
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Citadel Dispatch is a free and open project that is 100% audience funded. It has never and will never have ads or sponsors.
-            </p>
-          </section>
-
-          <Divider />
-
           {/* Investment Disclosure */}
           <section className="space-y-4">
             <SectionHeading id="investment" title="Investment Disclosure" />
             <p className="text-sm leading-relaxed text-muted-foreground">
-              I am a managing partner at Ten31. You can find a full list of <SmartLink href="https://ten31.xyz">our portfolio on our website</SmartLink>.
+              I was a managing partner at Ten31. You can find a full list of <SmartLink href="https://ten31.xyz">the portfolio on the website</SmartLink>.
             </p>
           </section>
 

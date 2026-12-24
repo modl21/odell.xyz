@@ -242,6 +242,7 @@ const toolClusters: ToolClusterData[] = [
         items: [
           { label: 'Hermes', href: 'https://hermesagent.com' },
           { label: 'Berd', href: 'https://berd.xyz' },
+          { label: 'Shakespeare', href: 'https://shakespeare.diy' },
         ],
       },
     ],

@@ -139,7 +139,6 @@ const toolClusters: ToolClusterData[] = [
       {
         title: 'Nostr',
         items: [
-          { label: 'Wisp', href: 'https://wisp.mobile' },
           { label: 'Primal', href: 'https://primal.net' },
           { label: 'Nostur', href: 'https://nostur.com', note: 'IOS & MAC' },
           { label: 'Amethyst', href: 'https://www.amethyst.social', note: 'ANDROID' },

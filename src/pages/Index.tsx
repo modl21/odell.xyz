@@ -10,15 +10,17 @@ import { cn } from '@/lib/utils';
 interface LinkItem {
   label: string;
   href: string;
-  description?: string;
   note?: string;
-  gold?: boolean;
 }
 
 interface LinkGroup {
   title: string;
-  description?: string;
   items: LinkItem[];
+}
+
+interface ToolClusterData {
+  name: string;
+  groups: LinkGroup[];
 }
 
 interface ContactItem {
@@ -33,77 +35,220 @@ const contactItems: ContactItem[] = [
   { label: 'SimpleX', value: 'ODELLXYZ', href: 'https://smp8.simplex.im/a#qxd9QGUzkwibfZO2yHl5JqHJFOjbtDjY_afQQj1krIE' },
 ];
 
-const bitcoinToolGroups: LinkGroup[] = [
-  { title: 'Offline Hardware signers', items: [
-    { label: 'SeedSigner', href: 'https://seedsigner.com/', note: 'DIY' },
-    { label: 'Trezor', href: 'https://trezor.io', note: 'VERSATILE' },
-    { label: 'Frostsnap', href: 'https://frostsnap.com', note: 'MULTISIG' },
-    { label: 'Bitkey', href: 'https://bitkey.world', note: 'EASY' },
-    { label: 'Cupcake', href: 'https://cupcakewallet.com', note: 'CONVERT A PHONE' },
-  ]},
-  { title: 'Mobile wallets', items: [
-    { label: 'Phoenix', href: 'https://phoenix.acinq.co/', note: 'CLOUD BACKUPS' },
-    { label: 'Bull Wallet', href: 'https://wallet.bullbitcoin.com', note: 'HARDWARE WALLET SUPPORT' },
-    { label: 'Zeus', href: 'https://zeusln.app/', note: 'FULL LIGHTNING SUPPORT' },
-    { label: 'Cove', href: 'https://covebitcoinwallet.com', note: 'HARDWARE WALLET SUPPORT' },
-    { label: 'Cashu.me', href: 'https://cashu.me', note: 'WEB APP' },
-    { label: 'Cake Wallet', href: 'https://cakewallet.com', note: 'HARDWARE WALLET SUPPORT' },
-    { label: 'Blixt Wallet', href: 'https://blixtwallet.github.io/', note: 'FULL LIGHTNING SUPPORT' },
-    { label: 'Nunchuk', href: 'https://nunchuk.io/', note: 'HARDWARE WALLET SUPPORT' },
-    { label: 'Lexe', href: 'https://www.lexe.app', note: 'LIGHTNING ADDRESS SUPPORT' },
-  ]},
-  { title: 'Desktop wallets', items: [
-    { label: 'Sparrow Wallet', href: 'https://www.sparrowwallet.com/', gold: true }, { label: 'Core', href: 'https://bitcoin.org/en/bitcoin-core/' },
-  ]},
-  { title: 'Self Hosted Multisig', items: [
-    { label: 'Sparrow Wallet', href: 'https://www.sparrowwallet.com/', gold: true },
-    { label: 'Electrum', href: 'https://electrum.org/' }, { label: 'Nunchuk', href: 'https://nunchuk.io/' },
-  ]},
-  { title: 'Hosted Multisig', items: [
-    { label: 'Casa', href: 'https://keys.casa/' },
-    { label: 'AnchorWatch', href: 'https://www.anchorwatch.com' },
-    { label: 'Unchained Capital', href: 'https://unchained-capital.com/' },
-  ]},
-  { title: 'Block explorers', items: [
-    { label: 'Mempool.Space', href: 'https://mempool.space/', gold: true }, { label: 'Blockstream', href: 'https://blockstream.info/' },
-  ]},
-  { title: 'Mempool', items: [{ label: 'Status', href: 'https://mempool.space/' }] },
-  { title: 'Transaction', items: [{ label: 'Monitor', href: 'https://mempool.observer/monitor/' }] },
-  { title: 'Prebuilt dedicated node', items: [{ label: 'Start9', href: 'https://start9.com/' }] },
-  { title: 'Build your own dedicated node', items: [
-    { label: 'Start9', href: 'https://start9.com/' },
-    { label: 'Umbrel', href: 'https://getumbrel.com/' },
-  ]},
+const bitcoinToolClusters: ToolClusterData[] = [
+  {
+    name: 'Self-Custody',
+    groups: [
+      {
+        title: 'Offline Hardware Signers',
+        items: [
+          { label: 'SeedSigner', href: 'https://seedsigner.com/', note: 'DIY' },
+          { label: 'Trezor', href: 'https://trezor.io', note: 'VERSATILE' },
+          { label: 'Frostsnap', href: 'https://frostsnap.com', note: 'MULTISIG' },
+          { label: 'Bitkey', href: 'https://bitkey.world', note: 'EASY' },
+          { label: 'Cupcake', href: 'https://cupcakewallet.com', note: 'CONVERT A PHONE' },
+        ],
+      },
+      {
+        title: 'Desktop Wallets',
+        items: [
+          { label: 'Sparrow Wallet', href: 'https://www.sparrowwallet.com/' },
+          { label: 'Core', href: 'https://bitcoin.org/en/bitcoin-core/' },
+        ],
+      },
+      {
+        title: 'Self-Hosted Multisig',
+        items: [
+          { label: 'Sparrow Wallet', href: 'https://www.sparrowwallet.com/' },
+          { label: 'Electrum', href: 'https://electrum.org/' },
+          { label: 'Nunchuk', href: 'https://nunchuk.io/' },
+        ],
+      },
+      {
+        title: 'Hosted Multisig',
+        items: [
+          { label: 'Casa', href: 'https://keys.casa/' },
+          { label: 'AnchorWatch', href: 'https://www.anchorwatch.com' },
+          { label: 'Unchained Capital', href: 'https://unchained-capital.com/' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Mobile & Spending',
+    groups: [
+      {
+        title: 'Lightning & Ecash',
+        items: [
+          { label: 'Phoenix', href: 'https://phoenix.acinq.co/', note: 'CLOUD BACKUPS' },
+          { label: 'Zeus', href: 'https://zeusln.app/', note: 'FULL LIGHTNING' },
+          { label: 'Blixt Wallet', href: 'https://blixtwallet.github.io/', note: 'FULL LIGHTNING' },
+          { label: 'Lexe', href: 'https://www.lexe.app', note: 'LIGHTNING ADDRESS' },
+          { label: 'Cashu.me', href: 'https://cashu.me', note: 'WEB APP' },
+        ],
+      },
+      {
+        title: 'Hardware Companions',
+        items: [
+          { label: 'Bull Wallet', href: 'https://wallet.bullbitcoin.com' },
+          { label: 'Cove', href: 'https://covebitcoinwallet.com' },
+          { label: 'Cake Wallet', href: 'https://cakewallet.com' },
+          { label: 'Nunchuk', href: 'https://nunchuk.io/' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Verify',
+    groups: [
+      {
+        title: 'Dedicated Nodes',
+        items: [
+          { label: 'Start9', href: 'https://start9.com/', note: 'PREBUILT / DIY' },
+          { label: 'Umbrel', href: 'https://getumbrel.com/', note: 'DIY' },
+        ],
+      },
+      {
+        title: 'Explorers & Monitoring',
+        items: [
+          { label: 'Mempool.space', href: 'https://mempool.space/' },
+          { label: 'Blockstream', href: 'https://blockstream.info/' },
+          { label: 'Transaction Monitor', href: 'https://mempool.observer/monitor/' },
+        ],
+      },
+    ],
+  },
 ];
 
-const otherToolGroups: LinkGroup[] = [
-  { title: 'Prebuilt computers', items: [{ label: 'Framework', href: 'https://frame.work' }, { label: 'System76', href: 'https://system76.com/' }] },
-  { title: 'Desktop OS', items: [{ label: 'Omarchy', href: 'https://omarchy.org' }, { label: 'Tails', href: 'https://tails.boum.org/', gold: true }] },
-  { title: 'Browser', items: [{ label: 'Firefox', href: 'https://www.mozilla.org/en-US/firefox/new/' }, { label: 'Mullvad Browser', href: 'https://mullvad.net/en/browser' }, { label: 'Tor', href: 'https://www.torproject.org/download/' }, { label: 'UnGoogled Chromium', href: 'https://github.com/Eloston/ungoogled-chromium' }, { label: 'Chromium', href: 'https://www.chromium.org/' }] },
-  { title: 'Mobile phone', items: [{ label: 'GrapheneOS', href: 'https://grapheneos.org/', gold: true }] },
-  { title: 'Messages', items: [{ label: 'Signal', href: 'https://signal.org/en/', gold: true }, { label: 'Simplex', href: 'https://simplex.chat/' }, { label: 'Threema', href: 'https://threema.ch/en' }] },
-  { title: 'Hosted VPN', items: [{ label: 'Obscura', href: 'https://obscura.com', gold: true }, { label: 'Mullvad', href: 'https://mullvad.net/en/' }, { label: 'Proton', href: 'https://proton.me' }] },
-  { title: 'Email', items: [{ label: 'Proton', href: 'https://proton.me', gold: true }, { label: 'Tutanota', href: 'https://tutanota.com/' }] },
-  { title: 'Cross device notes/tasks', items: [{ label: 'StandardNotes', href: 'https://standardnotes.org/' }, { label: 'Proton', href: 'https://proton.me', gold: true }] },
-  { title: 'Share files', items: [{ label: 'Wormhole', href: 'https://wormhole.app' }, { label: 'Onion Share', href: 'https://onionshare.org/' }, { label: 'Proton', href: 'https://proton.me', gold: true }] },
-  { title: 'Password manager', items: [{ label: 'Proton', href: 'https://proton.me', gold: true }, { label: 'BitWarden', href: 'https://bitwarden.com/' }, { label: 'KeePass', href: 'https://keepass.info/' }] },
-  { title: 'Two factor authentication', items: [{ label: '2FAS', href: 'https://2fas.com' }, { label: 'Aegis', href: 'https://getaegis.app/' }] },
-  { title: 'Nostr', items: [
-    { label: 'Wisp', href: 'https://wisp.mobile' },
-    { label: 'Primal', href: 'https://primal.net' },
-    { label: 'Nostur', href: 'https://nostur.com', note: 'IOS AND MAC' },
-    { label: 'Amethyst', href: 'https://www.amethyst.social', note: 'ANDROID' },
-  ]},
-  { title: 'Hosted AI', items: [
-    { label: 'Venice', href: 'https://venice.ai' },
-    { label: 'Maple', href: 'https://maple.ai' },
-    { label: 'PPQ', href: 'https://ppq.ai' },
-    { label: 'Tinfoil', href: 'https://tinfoil.sh' },
-  ]},
-  { title: 'AI harnesses', items: [
-    { label: 'Hermes', href: 'https://hermesagent.com' },
-    { label: 'Berd', href: 'https://berd.xyz' },
-  ]},
+const otherToolClusters: ToolClusterData[] = [
+  {
+    name: 'Devices & OS',
+    groups: [
+      {
+        title: 'Prebuilt Computers',
+        items: [
+          { label: 'Framework', href: 'https://frame.work' },
+          { label: 'System76', href: 'https://system76.com/' },
+        ],
+      },
+      {
+        title: 'Desktop OS',
+        items: [
+          { label: 'Omarchy', href: 'https://omarchy.org' },
+          { label: 'Tails', href: 'https://tails.boum.org/' },
+        ],
+      },
+      {
+        title: 'Mobile Phone',
+        items: [
+          { label: 'GrapheneOS', href: 'https://grapheneos.org/' },
+        ],
+      },
+      {
+        title: 'Browser',
+        items: [
+          { label: 'Firefox', href: 'https://www.mozilla.org/en-US/firefox/new/' },
+          { label: 'Mullvad Browser', href: 'https://mullvad.net/en/browser' },
+          { label: 'Tor', href: 'https://www.torproject.org/download/' },
+          { label: 'Ungoogled Chromium', href: 'https://github.com/Eloston/ungoogled-chromium' },
+          { label: 'Chromium', href: 'https://www.chromium.org/' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Communication',
+    groups: [
+      {
+        title: 'Messages',
+        items: [
+          { label: 'Signal', href: 'https://signal.org/en/' },
+          { label: 'SimpleX', href: 'https://simplex.chat/' },
+          { label: 'Threema', href: 'https://threema.ch/en' },
+        ],
+      },
+      {
+        title: 'Email',
+        items: [
+          { label: 'Proton', href: 'https://proton.me' },
+          { label: 'Tuta', href: 'https://tutanota.com/' },
+        ],
+      },
+      {
+        title: 'Nostr',
+        items: [
+          { label: 'Wisp', href: 'https://wisp.mobile' },
+          { label: 'Primal', href: 'https://primal.net' },
+          { label: 'Nostur', href: 'https://nostur.com', note: 'IOS & MAC' },
+          { label: 'Amethyst', href: 'https://www.amethyst.social', note: 'ANDROID' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Privacy & Security',
+    groups: [
+      {
+        title: 'Hosted VPN',
+        items: [
+          { label: 'Obscura', href: 'https://obscura.com' },
+          { label: 'Mullvad', href: 'https://mullvad.net/en/' },
+          { label: 'Proton', href: 'https://proton.me' },
+        ],
+      },
+      {
+        title: 'Password Manager',
+        items: [
+          { label: 'Proton', href: 'https://proton.me' },
+          { label: 'Bitwarden', href: 'https://bitwarden.com/' },
+          { label: 'KeePass', href: 'https://keepass.info/' },
+        ],
+      },
+      {
+        title: 'Two-Factor Auth',
+        items: [
+          { label: '2FAS', href: 'https://2fas.com' },
+          { label: 'Aegis', href: 'https://getaegis.app/' },
+        ],
+      },
+      {
+        title: 'Share Files',
+        items: [
+          { label: 'Wormhole', href: 'https://wormhole.app' },
+          { label: 'OnionShare', href: 'https://onionshare.org/' },
+          { label: 'Proton', href: 'https://proton.me' },
+        ],
+      },
+      {
+        title: 'Notes & Tasks',
+        items: [
+          { label: 'Standard Notes', href: 'https://standardnotes.org/' },
+          { label: 'Proton', href: 'https://proton.me' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'AI',
+    groups: [
+      {
+        title: 'Hosted AI',
+        items: [
+          { label: 'Venice', href: 'https://venice.ai' },
+          { label: 'Maple', href: 'https://maple.ai' },
+          { label: 'PPQ', href: 'https://ppq.ai' },
+          { label: 'Tinfoil', href: 'https://tinfoil.sh' },
+        ],
+      },
+      {
+        title: 'AI Harnesses',
+        items: [
+          { label: 'Hermes', href: 'https://hermesagent.com' },
+          { label: 'Berd', href: 'https://berd.xyz' },
+        ],
+      },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -139,32 +284,49 @@ function Divider() {
   return <hr className="border-t border-border" />;
 }
 
-function Pill({ href, label, note, gold }: { href: string; label: string; note?: string; gold?: boolean }) {
+function Pill({ href, label, note }: { href: string; label: string; note?: string }) {
   return (
     <a
       href={href}
       {...ext(href)}
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors hover:bg-accent',
-        gold ? 'border-amber-500/30 text-amber-400' : 'border-border bg-card text-foreground',
-      )}
+      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background/60 px-2.5 py-1 text-sm text-foreground transition-colors hover:border-foreground/25 hover:bg-accent"
     >
       {label}
-      {note ? <span className={cn('text-[10px] font-medium uppercase tracking-wider', gold ? 'text-amber-500/70' : 'text-muted-foreground')}>{note}</span> : null}
+      {note ? (
+        <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          {note}
+        </span>
+      ) : null}
     </a>
   );
 }
 
-function ToolGroup({ group }: { group: LinkGroup }) {
+function ToolCluster({ cluster }: { cluster: ToolClusterData }) {
   return (
-    <div>
-      <div className="mb-2.5 flex items-baseline gap-2">
-        <h3 className="text-sm font-medium text-foreground">{group.title}</h3>
-        {group.description ? <span className="text-xs text-muted-foreground">({group.description})</span> : null}
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        {group.items.map((item) => (
-          <Pill key={`${group.title}-${item.label}`} href={item.href} label={item.label} note={item.note} gold={item.gold} />
+    <div className="space-y-2.5">
+      <h3 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+        {cluster.name}
+      </h3>
+      <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+        {cluster.groups.map((group) => (
+          <div
+            key={group.title}
+            className="flex flex-col gap-2.5 px-4 py-3.5 sm:flex-row sm:items-baseline sm:gap-6"
+          >
+            <h4 className="shrink-0 text-sm font-medium text-foreground sm:w-44">
+              {group.title}
+            </h4>
+            <div className="flex flex-1 flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <Pill
+                  key={`${group.title}-${item.label}`}
+                  href={item.href}
+                  label={item.label}
+                  note={item.note}
+                />
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>
@@ -289,20 +451,24 @@ const Index = () => {
           <Divider />
 
           {/* Bitcoin Tools */}
-          <section className="space-y-8">
+          <section className="space-y-6">
             <SectionHeading id="tools" title="Bitcoin Tools" />
             <div className="space-y-6">
-              {bitcoinToolGroups.map((g) => <ToolGroup key={g.title} group={g} />)}
+              {bitcoinToolClusters.map((cluster) => (
+                <ToolCluster key={cluster.name} cluster={cluster} />
+              ))}
             </div>
           </section>
 
           <Divider />
 
           {/* Other Tools */}
-          <section className="space-y-8">
+          <section className="space-y-6">
             <SectionHeading id="other-tools" title="Other Tools" />
             <div className="space-y-6">
-              {otherToolGroups.map((g) => <ToolGroup key={g.title} group={g} />)}
+              {otherToolClusters.map((cluster) => (
+                <ToolCluster key={cluster.name} cluster={cluster} />
+              ))}
             </div>
           </section>
 

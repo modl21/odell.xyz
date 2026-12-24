@@ -77,8 +77,8 @@ const bitcoinToolGroups: LinkGroup[] = [
 ];
 
 const otherToolGroups: LinkGroup[] = [
-  { title: 'Prebuilt computers', items: [{ label: 'Framework', href: 'https://frame.work' }, { label: 'System76', href: 'https://system76.com/' }, { label: 'Purism', href: 'https://puri.sm/' }] },
-  { title: 'Desktop OS', items: [{ label: 'Pop!OS', href: 'https://pop.system76.com/' }, { label: 'Tails', href: 'https://tails.boum.org/', gold: true }] },
+  { title: 'Prebuilt computers', items: [{ label: 'Framework', href: 'https://frame.work' }, { label: 'System76', href: 'https://system76.com/' }] },
+  { title: 'Desktop OS', items: [{ label: 'Omarchy', href: 'https://omarchy.org' }, { label: 'Tails', href: 'https://tails.boum.org/', gold: true }] },
   { title: 'Browser', items: [{ label: 'Firefox', href: 'https://www.mozilla.org/en-US/firefox/new/' }, { label: 'Mullvad Browser', href: 'https://mullvad.net/en/browser' }, { label: 'Tor', href: 'https://www.torproject.org/download/' }, { label: 'UnGoogled Chromium', href: 'https://github.com/Eloston/ungoogled-chromium' }, { label: 'Chromium', href: 'https://www.chromium.org/' }] },
   { title: 'Mobile phone', items: [{ label: 'GrapheneOS', href: 'https://grapheneos.org/', gold: true }] },
   { title: 'Messages', items: [{ label: 'Signal', href: 'https://signal.org/en/', gold: true }, { label: 'Simplex', href: 'https://simplex.chat/' }, { label: 'Threema', href: 'https://threema.ch/en' }] },
@@ -93,6 +93,16 @@ const otherToolGroups: LinkGroup[] = [
     { label: 'Primal', href: 'https://primal.net' },
     { label: 'Nostur', href: 'https://nostur.com', note: 'IOS AND MAC' },
     { label: 'Amethyst', href: 'https://www.amethyst.social', note: 'ANDROID' },
+  ]},
+  { title: 'Hosted AI', items: [
+    { label: 'Venice', href: 'https://venice.ai' },
+    { label: 'Maple', href: 'https://maple.ai' },
+    { label: 'PPQ', href: 'https://ppq.ai' },
+    { label: 'Tinfoil', href: 'https://tinfoil.sh' },
+  ]},
+  { title: 'AI harnesses', items: [
+    { label: 'Hermes', href: 'https://hermesagent.com' },
+    { label: 'Berd', href: 'https://berd.xyz' },
   ]},
 ];
 

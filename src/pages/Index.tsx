@@ -35,9 +35,9 @@ const contactItems: ContactItem[] = [
   { label: 'SimpleX', value: 'ODELLXYZ', href: 'https://smp8.simplex.im/a#qxd9QGUzkwibfZO2yHl5JqHJFOjbtDjY_afQQj1krIE' },
 ];
 
-const bitcoinToolClusters: ToolClusterData[] = [
+const toolClusters: ToolClusterData[] = [
   {
-    name: 'Self-Custody',
+    name: 'Bitcoin Self-Custody',
     groups: [
       {
         title: 'Offline Hardware Signers',
@@ -75,7 +75,7 @@ const bitcoinToolClusters: ToolClusterData[] = [
     ],
   },
   {
-    name: 'Mobile & Spending',
+    name: 'Bitcoin Mobile & Spending',
     groups: [
       {
         title: 'Lightning & Ecash',
@@ -99,7 +99,7 @@ const bitcoinToolClusters: ToolClusterData[] = [
     ],
   },
   {
-    name: 'Verify',
+    name: 'Bitcoin Nodes & Verification',
     groups: [
       {
         title: 'Dedicated Nodes',
@@ -114,44 +114,6 @@ const bitcoinToolClusters: ToolClusterData[] = [
           { label: 'Mempool.space', href: 'https://mempool.space/' },
           { label: 'Blockstream', href: 'https://blockstream.info/' },
           { label: 'Transaction Monitor', href: 'https://mempool.observer/monitor/' },
-        ],
-      },
-    ],
-  },
-];
-
-const otherToolClusters: ToolClusterData[] = [
-  {
-    name: 'Devices & OS',
-    groups: [
-      {
-        title: 'Prebuilt Computers',
-        items: [
-          { label: 'Framework', href: 'https://frame.work' },
-          { label: 'System76', href: 'https://system76.com/' },
-        ],
-      },
-      {
-        title: 'Desktop OS',
-        items: [
-          { label: 'Omarchy', href: 'https://omarchy.org' },
-          { label: 'Tails', href: 'https://tails.boum.org/' },
-        ],
-      },
-      {
-        title: 'Mobile Phone',
-        items: [
-          { label: 'GrapheneOS', href: 'https://grapheneos.org/' },
-        ],
-      },
-      {
-        title: 'Browser',
-        items: [
-          { label: 'Firefox', href: 'https://www.mozilla.org/en-US/firefox/new/' },
-          { label: 'Mullvad Browser', href: 'https://mullvad.net/en/browser' },
-          { label: 'Tor', href: 'https://www.torproject.org/download/' },
-          { label: 'Ungoogled Chromium', href: 'https://github.com/Eloston/ungoogled-chromium' },
-          { label: 'Chromium', href: 'https://www.chromium.org/' },
         ],
       },
     ],
@@ -224,6 +186,41 @@ const otherToolClusters: ToolClusterData[] = [
         items: [
           { label: 'Standard Notes', href: 'https://standardnotes.org/' },
           { label: 'Proton', href: 'https://proton.me' },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Devices & OS',
+    groups: [
+      {
+        title: 'Prebuilt Computers',
+        items: [
+          { label: 'Framework', href: 'https://frame.work' },
+          { label: 'System76', href: 'https://system76.com/' },
+        ],
+      },
+      {
+        title: 'Desktop OS',
+        items: [
+          { label: 'Omarchy', href: 'https://omarchy.org' },
+          { label: 'Tails', href: 'https://tails.boum.org/' },
+        ],
+      },
+      {
+        title: 'Mobile Phone',
+        items: [
+          { label: 'GrapheneOS', href: 'https://grapheneos.org/' },
+        ],
+      },
+      {
+        title: 'Browser',
+        items: [
+          { label: 'Firefox', href: 'https://www.mozilla.org/en-US/firefox/new/' },
+          { label: 'Mullvad Browser', href: 'https://mullvad.net/en/browser' },
+          { label: 'Tor', href: 'https://www.torproject.org/download/' },
+          { label: 'Ungoogled Chromium', href: 'https://github.com/Eloston/ungoogled-chromium' },
+          { label: 'Chromium', href: 'https://www.chromium.org/' },
         ],
       },
     ],
@@ -450,23 +447,11 @@ const Index = () => {
 
           <Divider />
 
-          {/* Bitcoin Tools */}
+          {/* Tools */}
           <section className="space-y-6">
-            <SectionHeading id="tools" title="Bitcoin Tools" />
+            <SectionHeading id="tools" title="Tools" />
             <div className="space-y-6">
-              {bitcoinToolClusters.map((cluster) => (
-                <ToolCluster key={cluster.name} cluster={cluster} />
-              ))}
-            </div>
-          </section>
-
-          <Divider />
-
-          {/* Other Tools */}
-          <section className="space-y-6">
-            <SectionHeading id="other-tools" title="Other Tools" />
-            <div className="space-y-6">
-              {otherToolClusters.map((cluster) => (
+              {toolClusters.map((cluster) => (
                 <ToolCluster key={cluster.name} cluster={cluster} />
               ))}
             </div>

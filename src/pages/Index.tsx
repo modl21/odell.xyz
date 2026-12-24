@@ -30,34 +30,7 @@ interface ContactItem {
 
 const contactItems: ContactItem[] = [
   { label: 'Signal', value: 'ODELL.42', href: 'https://signal.me/#eu/HRcP2L9gdya44jj6lvfVtPNsyxRdiTsK2GIuAEFuciFj9ePBDHtKAbtGpyEffTsU', gold: true },
-  { label: 'SimpleX', value: 'ODELL', href: 'https://simplex.chat/contact#/?v=2-4&smp=smp%3A%2F%2F0YuTwO05YJWS8rkjn9eLJDjQhFKvIYd8d4xG8X1blIU%3D%40smp8.simplex.im%2FYsjR0DHt4mb8Ojcm7pXGonhZE1Sbu_mB%23%2F%3Fv%3D1-2%26dh%3DMCowBQYDK2VuAyEAfcIfVMSAWy615opqvRBq6MovGgaZ80uPYYfFrKDkIQM%253D%26srv%3Dbeccx4yfxxbvyhqypaavemqurytl6hozr47wfc7uuecacjqdvwpw2xid.onion' },
-];
-
-const otherBitcoinResources: LinkItem[] = [
-  { label: 'Newsfeed', href: 'http://nobsbitcoin.com/' },
-  { label: 'Data Dashboard', href: 'https://bitcoin.clarkmoody.com/dashboard/' },
-  { label: '21 Lessons', href: 'https://21lessons.com/' },
-  { label: 'Privacy Resources', href: 'https://bitcoin-only.com/#privacy' },
-  { label: 'Bitcoin Q&A Guides', href: 'https://bitcoiner.guide/' },
-  { label: 'Bitcoin Optech', href: 'https://bitcoinops.org/' },
-  { label: 'Ministry of Nodes Guides', href: 'https://www.youtube.com/ministryofnodes' },
-  { label: 'Lightning Node Management Guide', href: 'https://openoms.gitbook.io/lightning-node-management/' },
-  { label: 'P2P Trade Volumes', href: 'https://www.usefultulips.org/Combined_World_Page.html' },
-  { label: 'Bitcoin Stack Exchange', href: 'https://bitcoin.stackexchange.com/' },
-  { label: 'Bitcoin Wiki', href: 'https://en.bitcoin.it/wiki/Main_Page' },
-  { label: 'Bitcoin ACKs', href: 'https://bitcoinacks.com/', description: 'Bitcoin Core Activity Tracker.' },
-  { label: 'Getting Started with Lightning Network', href: 'https://ln.guide/' },
-  { label: 'Software Verification Guide', href: 'https://www.bitcoinqna.com/post/verifying-software-101' },
-  { label: 'General GPG Guide', href: 'https://medium.com/@acparas/gpg-quickstart-guide-d01f005ca99' },
-  { label: 'Spanish Language Bitcoin Guides', href: 'https://estudiobitcoin.com/' },
-  { label: 'Bisq Wiki', href: 'https://bisq.wiki/Main_Page' },
-  { label: "The Hitchhiker\u2019s Guide to Online Anonymity", href: 'https://anonymousplanet.org/guide.html' },
-  { label: 'Techlore Go Incognito Course', href: 'https://techlore.tech/goincognito.html' },
-  { label: "Ketan\u2019s Blog", href: 'https://k3tan.com/' },
-  { label: 'Saylor Academy - Bitcoin for Everybody', href: 'https://learn.saylor.org/course/PRDV151' },
-  { label: "Econoalchemist\u2019s Guides", href: 'https://www.econoalchemist.com/' },
-  { label: "Diverter\u2019s Guides", href: 'https://diverter.hostyourown.tools/' },
-  { label: 'Bitcoin-Resources', href: 'https://bitcoin-resources.com/' },
+  { label: 'SimpleX', value: 'ODELLXYZ', href: 'https://smp8.simplex.im/a#qxd9QGUzkwibfZO2yHl5JqHJFOjbtDjY_afQQj1krIE' },
 ];
 
 const bitcoinToolGroups: LinkGroup[] = [
@@ -172,24 +145,6 @@ function Pill({ href, label, note, gold }: { href: string; label: string; note?:
   );
 }
 
-function LinkRow({ href, label, description, gold }: { href: string; label: string; description?: string; gold?: boolean }) {
-  return (
-    <a
-      href={href}
-      {...ext(href)}
-      className="group flex items-start justify-between gap-4 rounded-md px-3 py-2.5 -mx-3 transition-colors hover:bg-accent"
-    >
-      <div className="min-w-0">
-        <span className={cn('text-sm', gold ? 'text-amber-400' : 'text-foreground')}>{label}</span>
-        {description ? <span className="ml-2 text-sm text-muted-foreground">{description}</span> : null}
-      </div>
-      {!href.startsWith('#') && !href.startsWith('mailto:') ? (
-        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-      ) : null}
-    </a>
-  );
-}
-
 function ToolGroup({ group }: { group: LinkGroup }) {
   return (
     <div>
@@ -225,9 +180,28 @@ function DonateQR() {
 // ---------------------------------------------------------------------------
 
 const Index = () => {
+  const description =
+    'CoFounder: OpenSats, Bitcoin Park. Founding Board: Finney Foundation, SimpleX Network Foundation. Signal: ODELL.42 · SimpleX: ODELLXYZ';
+
   useSeoMeta({
     title: 'ODELL',
-    description: 'Projects, guides, resources, tools, and disclosures.',
+    description,
+    ogType: 'website',
+    ogUrl: 'https://odell.xyz/',
+    ogSiteName: 'ODELL',
+    ogTitle: 'ODELL',
+    ogDescription: description,
+    ogImage: 'https://odell.xyz/og-image.png',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: 'ODELL — CoFounder: OpenSats, Bitcoin Park. Founding Board: Finney Foundation, SimpleX Network Foundation. Signal: ODELL.42, SimpleX: ODELLXYZ, X: ODELLXYZ.',
+    twitterCard: 'summary_large_image',
+    twitterSite: '@ODELLXYZ',
+    twitterCreator: '@ODELLXYZ',
+    twitterTitle: 'ODELL',
+    twitterDescription: description,
+    twitterImage: 'https://odell.xyz/og-image.png',
+    twitterImageAlt: 'ODELL — CoFounder: OpenSats, Bitcoin Park. Founding Board: Finney Foundation, SimpleX Network Foundation. Signal: ODELL.42, SimpleX: ODELLXYZ, X: ODELLXYZ.',
   });
 
   return (
@@ -319,26 +293,6 @@ const Index = () => {
             <SectionHeading id="other-tools" title="Other Tools" />
             <div className="space-y-6">
               {otherToolGroups.map((g) => <ToolGroup key={g.title} group={g} />)}
-            </div>
-          </section>
-
-          <Divider />
-
-          {/* Other Bitcoin Resources */}
-          <section className="space-y-6">
-            <SectionHeading id="resources" title="Other Bitcoin Resources" />
-            <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-              {otherBitcoinResources.map((r) => (
-                <a
-                  key={r.label}
-                  href={r.href}
-                  {...ext(r.href)}
-                  className="group flex items-center justify-between gap-3 bg-card px-4 py-3 transition-colors hover:bg-accent"
-                >
-                  <span className="text-sm text-foreground">{r.label}</span>
-                  <ArrowUpRight className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-                </a>
-              ))}
             </div>
           </section>
 
